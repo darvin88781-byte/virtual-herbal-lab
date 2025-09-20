@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herbal Haven - Virtual Garden</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo and Brand -->
+                <div class="brand">
+                    <div class="logo">
+                        <svg class="leaf-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                        </svg>
+                    </div>
+                    <span class="brand-name">Herbal Haven</span>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="nav">
+                    <button class="nav-btn active">My Garden</button>
+                    <button class="nav-btn">Explore</button>
+                    <button class="nav-btn">Learn</button>
+                    <button class="nav-btn">Community</button>
+                </nav>
+
+                <!-- Search and User Actions -->
+                <div class="header-actions">
+                    <div class="search-container">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <input type="text" placeholder="Search herbs..." class="search-input">
+                    </div>
+                    <button class="icon-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                        </svg>
+                    </button>
+                    <button class="icon-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1 class="hero-title">My Virtual Garden</h1>
+                <p class="hero-subtitle">Welcome to your personal herbal sanctuary. Nurture your plants and watch them flourish.</p>
+            </section>
+
+            <!-- Virtual Garden Section -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">Your Herbs</h2>
+                    <div class="search-container">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <input type="text" placeholder="Search by name or property..." class="search-input" id="herbSearch">
+                    </div>
+                </div>
+
+                <div class="herbs-grid" id="herbsGrid">
+                    <!-- Herb cards will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Plant Upload Section -->
+            <section class="section">
+                <div class="section-header-center">
+                    <h2 class="section-title">Share Your Herbs!</h2>
+                    <p class="section-subtitle">Contribute to our community gallery by uploading a picture of your own herbs. Share the beauty of your garden with fellow enthusiasts.</p>
+                </div>
+
+                <div class="upload-grid">
+                    <!-- Upload Section -->
+                    <div class="upload-card">
+                        <div class="upload-content" id="uploadContent">
+                            <div class="upload-placeholder">
+                                <div class="upload-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                        <circle cx="9" cy="9" r="2"/>
+                                        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                                    </svg>
+                                </div>
+                                <h3>Upload Plant Image</h3>
+                                <p>Take a photo or select from your gallery to identify your plant</p>
+                                <div class="upload-buttons">
+                                    <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="7,10 12,15 17,10"/>
+                                            <line x1="12" y1="15" x2="12" y2="3"/>
+                                        </svg>
+                                        Upload a Picture
+                                    </button>
+                                    <button class="btn-outline" onclick="document.getElementById('fileInput').click()">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                                            <circle cx="12" cy="13" r="3"/>
+                                        </svg>
+                                        Take Photo
+                                    </button>
+                                </div>
+                                <input type="file" id="fileInput" accept="image/*" capture="environment" style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Plant Details Section -->
+                    <div class="details-card">
+                        <div class="details-content" id="detailsContent">
+                            <div class="details-placeholder">
+                                <div class="details-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                        <circle cx="9" cy="9" r="2"/>
+                                        <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                                    </svg>
+                                </div>
+                                <p>Upload an image to see plant details here</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Explore Herbs Section -->
+            <section class="section">
+                <div class="section-header-center">
+                    <h2 class="section-title">Explore New Herbs</h2>
+                    <p class="section-subtitle">Discover new herbs to add to your garden and expand your culinary horizons</p>
+                </div>
+
+                <div class="explore-grid" id="exploreGrid">
+                    <!-- Explore herb cards will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Learn Section -->
+            <section class="section">
+                <div class="section-header-center">
+                    <h2 class="section-title">Learn About Herbs</h2>
+                    <p class="section-subtitle">Expand your knowledge with our comprehensive guides and educational content</p>
+                </div>
+
+                <div class="learn-grid">
+                    <!-- Herbal Teas Article -->
+                    <div class="learn-card green-gradient">
+                        <div class="learn-content">
+                            <div class="learn-text">
+                                <div class="learn-badge">
+                                    <div class="badge-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                                        </svg>
+                                    </div>
+                                    <span>Educational</span>
+                                </div>
+                                <h3>The Benefits of Herbal Teas</h3>
+                                <p>Discover the soothing and health-boosting properties of herbal teas. From chamomile to peppermint, each herb offers unique benefits.</p>
+                                <button class="btn-outline-green">
+                                    Read More
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="learn-image">
+                                <img src="/herbal-tea-setup.jpg" alt="Herbal tea setup with various herbs">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Growing Herbs Indoors Article -->
+                    <div class="learn-card amber-gradient">
+                        <div class="learn-content">
+                            <div class="learn-text">
+                                <div class="learn-badge amber">
+                                    <div class="badge-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M7 20v-6h10v6"/>
+                                            <path d="M9 9h6l-1-7h-4l-1 7Z"/>
+                                            <path d="m12 19-7-7 7-7 7 7-7 7Z"/>
+                                        </svg>
+                                    </div>
+                                    <span>Growing Guide</span>
+                                </div>
+                                <h3>Growing Herbs Indoors</h3>
+                                <p>Learn the best practices for cultivating herbs in your home. Tips on lighting, watering, and soil to ensure your herbs thrive.</p>
+                                <button class="btn-outline-amber">
+                                    Learn More
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="learn-image">
+                                <img src="/indoor-herb-garden.jpg" alt="Indoor herb garden setup">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Learning Resources -->
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                            </svg>
+                        </div>
+                        <h3>Herb Encyclopedia</h3>
+                        <p>Comprehensive database of herbs with detailed information</p>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon accent">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M7 20v-6h10v6"/>
+                                <path d="M9 9h6l-1-7h-4l-1 7Z"/>
+                                <path d="m12 19-7-7 7-7 7 7-7 7Z"/>
+                            </svg>
+                        </div>
+                        <h3>Growing Calendar</h3>
+                        <p>Seasonal planting and harvesting schedules for optimal growth</p>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-icon green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                            </svg>
+                        </div>
+                        <h3>Recipe Collection</h3>
+                        <p>Delicious recipes featuring fresh herbs from your garden</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Plant Details Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title-section">
+                    <h2 class="modal-title" id="modalTitle">Plant Name</h2>
+                    <p class="modal-subtitle" id="modalSubtitle">Scientific name</p>
+                </div>
+                <button class="modal-close" id="modalClose">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6 6 18"/>
+                        <path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-content" id="modalContent">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
